@@ -2,901 +2,507 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#120a14">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover">
 <title>Onlayn Shashka 💖</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
 <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
 <style>
-  :root {
-    --bg-color: #120a14; --text-color: #ffffff; --accent-color: #ff6b9e;
-    --accent-glow: rgba(255, 107, 158, 0.6);
-    --card-bg: rgba(255, 255, 255, 0.05); --card-border: rgba(255, 255, 255, 0.15);
-    --btn-bg: linear-gradient(135deg, #ff6b9e, #ff3b6b);
-    --btn-shadow: 0 5px 15px rgba(255, 59, 107, 0.4);
-    --font-main: 'Poppins', sans-serif; --font-heading: 'Playfair Display', serif;
-    --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-inset-bottom, 0px);
-  }
-  body.theme-diyor {
-    --bg-color: #060b19; --accent-color: #00f0ff; --accent-glow: rgba(0, 240, 255, 0.6);
-    --card-bg: rgba(0, 240, 255, 0.05); --card-border: rgba(0, 240, 255, 0.2);
-    --btn-bg: linear-gradient(135deg, #00f0ff, #0072ff);
-    --btn-shadow: 0 5px 15px rgba(0, 114, 255, 0.4);
-  }
-  * { box-sizing: border-box; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; }
-  input { -webkit-user-select: text !important; user-select: text !important; }
-  html, body { overscroll-behavior: none; }
-  body {
-    margin: 0; min-height: 100vh; min-height: 100dvh;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    background: radial-gradient(circle at 50% 0%, #2a1233, var(--bg-color) 70%);
-    color: var(--text-color); font-family: var(--font-main);
-    padding: calc(5px + var(--safe-top)) 10px calc(5px + var(--safe-bottom)) 10px; overflow: hidden;
-  }
+:root{--bg:#140812;--acc:#ff6b9e;--card:rgba(255,255,255,.05);--brd:rgba(255,255,255,.15);--btn:linear-gradient(135deg,#ff6b9e,#ff3b6b);--f:'Poppins',sans-serif;--fh:'Playfair Display',serif}
+*{box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+input{-webkit-user-select:text!important;user-select:text!important}
+body{margin:0;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 0%,#3a182b,var(--bg) 80%);color:#fff;font-family:var(--f);padding:10px;overflow:hidden}
+.screen{display:none;flex-direction:column;align-items:center;gap:15px;width:100%;max-width:420px;z-index:1}
+.screen.active{display:flex}
+#s-game.active{max-width:500px;height:100dvh;justify-content:flex-start;padding-top:15px}
+.card{background:var(--card);backdrop-filter:blur(15px);padding:20px;border-radius:20px;width:100%;border:1px solid var(--brd);display:flex;flex-direction:column;gap:15px;align-items:center;text-align:center}
+h1,h2{font-family:var(--fh);margin:0}
+h2{font-size:1.4rem;color:var(--acc)}
+p{font-size:.95rem;color:rgba(255,255,255,.7);line-height:1.5;margin:0}
+button{padding:12px 20px;border:none;border-radius:12px;background:var(--btn);color:#fff;font-family:var(--f);font-weight:600;font-size:1rem;width:100%;cursor:pointer;box-shadow:0 5px 15px rgba(255,59,107,.4);transition:transform .15s}
+button:active{transform:scale(.98)}
+button:disabled{opacity:.5}
+button.sec{background:transparent;border:1px solid var(--acc);color:var(--acc);box-shadow:none}
+input{width:100%;padding:14px;border-radius:12px;border:1px solid var(--brd);background:rgba(0,0,0,.3);color:#fff;font-size:16px;outline:none;text-align:center;font-family:var(--f)}
+input:focus{border-color:var(--acc)}
+.heart{position:relative;width:100px;height:90px;display:flex;justify-content:center;align-items:center;margin:0 auto 15px}
+.heart::before,.heart::after{content:"";position:absolute;top:0;width:52px;height:80px;background:var(--btn);border-radius:50px 50px 0 0}
+.heart::before{left:50px;transform:rotate(-45deg);transform-origin:0 100%}
+.heart::after{left:0;transform:rotate(45deg);transform-origin:100% 100%}
+.heart span{position:relative;z-index:10;color:#fff;font-family:var(--fh);font-weight:700;font-size:1.6rem}
 
-  .particles-bg { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
-  .particle { position: absolute; color: var(--accent-color); opacity: 0; animation: floatUp 8s linear infinite; text-shadow: 0 0 10px var(--accent-glow); }
-  @keyframes floatUp { 0% { transform: translateY(0) scale(0.5); opacity: 0; } 20% { opacity: 0.8; } 100% { transform: translateY(-100vh) scale(1.5) rotate(360deg); opacity: 0; } }
+/* Board */
+.board-container{width:100%; display:flex; justify-content:center; margin:10px 0;}
+.board{width:100%;max-width:min(100%,calc(100dvh - 280px));aspect-ratio:1;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);border:6px solid #3d1c2a;border-radius:12px;overflow:hidden;box-shadow:0 15px 35px rgba(0,0,0,.8)}
+.sq{position:relative;display:flex;align-items:center;justify-content:center}
+.light{background:#f4e1e1}.dark{background:#a66b80}
+.sq.last{box-shadow:inset 0 0 0 3px rgba(255,200,100,.85)}
+.pc{width:80%;height:80%;border-radius:50%;box-shadow:inset 0 -3px 5px rgba(0,0,0,.3),0 4px 8px rgba(0,0,0,.4);cursor:pointer;z-index:2;display:flex;align-items:center;justify-content:center;transition:transform .1s}
+.pc.w{background:radial-gradient(circle at 30% 30%,#fff,#ffd1dc);border:1px solid #ffb6c1;color:#ff4d6d;font-size:1.1rem}
+.pc.b{background:radial-gradient(circle at 30% 30%,#5a4a52,#2b1f24);border:1px solid #1a1014;color:#ffb3c6;font-size:.75rem;font-weight:700}
+.pc.k{box-shadow:0 0 15px var(--acc);border:2px solid var(--acc);font-size:1.2rem}
+.pc.sel{transform:scale(1.15);box-shadow:0 0 20px var(--acc);z-index:5}
+.pc.cc{outline:2px solid var(--acc);outline-offset:2px}
+.dot::after{content:"";width:35%;height:35%;border-radius:50%;background:var(--acc);border:2px solid #fff;position:absolute;pointer-events:none}
+.cap::after{content:"";width:45%;height:45%;border-radius:50%;background:#ff3b3b;border:2px solid #fff;position:absolute;pointer-events:none}
 
-  .screen { display: none; flex-direction: column; align-items: center; gap: 15px; width: 100%; max-width: 420px; z-index: 1; animation: slideUp 0.35s ease-out; }
-  .screen.active { display: flex; }
-  #screen-game.active { max-width: 500px; height: 100dvh; max-height: 100dvh; justify-content: flex-start; padding-top: calc(20px + var(--safe-top)); }
-  @keyframes slideUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+/* Game Info */
+.gh{display:flex;justify-content:space-between;width:100%;background:var(--card);padding:8px 15px;border-radius:12px;border:1px solid var(--brd);margin-top:10px}
+.pb{display:flex;flex-direction:column;align-items:center;width:45%}
+.tl{width:10px;height:10px;border-radius:50%;background:#333;margin-bottom:4px}
+.tl.on{background:#00ff88;box-shadow:0 0 10px #00ff88}
+.pn{font-size:.85rem;font-weight:600;color:#fff}
+.pct{font-size:.7rem;color:#ff3b3b;font-weight:600}
+.pct.wc{color:#00f0ff}
+.gs{text-align:center;color:var(--acc);font-weight:600;font-size:.85rem;margin-top:5px;min-height:20px}
 
-  .glass-card { background: var(--card-bg); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); padding: 20px; border-radius: 20px; width: 100%; border: 1px solid var(--card-border); box-shadow: 0 15px 30px rgba(0,0,0,0.4); display: flex; flex-direction: column; gap: 15px; align-items: center; text-align: center; }
-  h1, h2 { font-family: var(--font-heading); font-weight: 700; margin: 0; }
-  h1 { font-size: 1.8rem; color: #fff; text-shadow: 0 0 15px var(--accent-glow); }
-  h2 { font-size: 1.4rem; color: var(--accent-color); }
-  p { font-size: 0.95rem; color: rgba(255,255,255,0.7); line-height: 1.5; margin: 0; }
+/* Chat */
+.chat{display:flex;flex-direction:column;width:100%;background:rgba(0,0,0,.4);border-radius:12px;border:1px solid var(--brd);overflow:hidden;margin-top:5px}
+.msgs{height:100px;overflow-y:auto;padding:8px;display:flex;flex-direction:column;gap:6px}
+.msg{font-size:.8rem;padding:6px 10px;border-radius:10px;max-width:85%;word-wrap:break-word}
+.msg.me{background:var(--acc);color:#fff;font-weight:600;align-self:flex-end;border-bottom-right-radius:2px}
+.msg.them{background:rgba(255,255,255,.1);align-self:flex-start;border-bottom-left-radius:2px}
+.inp{display:flex;border-top:1px solid var(--brd);background:rgba(0,0,0,.5);min-height:48px}
+.inp input{flex:1;border:none;background:transparent;padding:10px;font-size:16px;border-radius:0;text-align:left}
+.inp button{width:auto;border-radius:0;padding:0 14px;font-size:.85rem;box-shadow:none}
 
-  button { padding: 12px 20px; border: none; border-radius: 12px; background: var(--btn-bg); color: white; font-family: var(--font-main); font-weight: 600; font-size: 1rem; width: 100%; cursor: pointer; transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s; box-shadow: var(--btn-shadow); touch-action: manipulation; }
-  button:active { transform: scale(0.98); }
-  button:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
-  button.secondary { background: transparent; border: 1px solid var(--accent-color); color: var(--accent-color); box-shadow: none; }
+.row{display:flex;gap:8px;width:100%;justify-content:center;flex-wrap:wrap;margin-top:5px}
+.sm{padding:6px 16px;font-size:.8rem;width:auto;border-radius:20px;background:transparent;border:1px solid #ff5e5e;color:#ff5e5e;box-shadow:none}
 
-  .input-group { display: flex; flex-direction: column; width: 100%; gap: 6px; text-align: left; }
-  .input-group input { padding: 14px; border-radius: 12px; border: 1px solid var(--card-border); background: rgba(0,0,0,0.3); color: white; font-size: 16px; outline: none; text-align: center; transition: 0.3s; font-family: var(--font-main); }
-  .input-group input:focus { border-color: var(--accent-color); box-shadow: 0 0 15px var(--accent-glow); }
-
-  .heart-container { display: flex; justify-content: center; align-items: center; margin: 10px 0 20px 0; }
-  .css-heart { position: relative; width: 100px; height: 90px; display: flex; justify-content: center; align-items: center; animation: heartBeat 1.5s infinite; }
-  .css-heart::before, .css-heart::after { content: ""; position: absolute; top: 0; width: 52px; height: 80px; background: var(--btn-bg); border-radius: 50px 50px 0 0; box-shadow: 0 0 25px var(--accent-glow); }
-  .css-heart::before { left: 50px; transform: rotate(-45deg); transform-origin: 0 100%; }
-  .css-heart::after { left: 0; transform: rotate(45deg); transform-origin: 100% 100%; }
-  .css-heart span { position: relative; z-index: 10; color: white; font-family: var(--font-heading); font-weight: 700; font-size: 1.6rem; margin-top: -10px; }
-  @keyframes heartBeat { 0%, 100% { transform: scale(1); } 14%, 42% { transform: scale(1.1); } 28%, 70% { transform: scale(1); } }
-
-  .profile-card { display: flex; align-items: center; gap: 15px; width: 100%; background: var(--card-bg); padding: 15px; border-radius: 16px; border: 1px solid var(--card-border); position: relative; }
-  .avatar { width: 50px; height: 50px; border-radius: 50%; background: var(--btn-bg); color: white; display: flex; align-items: center; justify-content: center; font-family: var(--font-heading); font-size: 1.6rem; font-weight: bold; box-shadow: 0 0 15px var(--accent-glow); flex-shrink: 0; }
-  .user-name { font-size: 1.2rem; font-weight: 600; color: #fff; text-align: left; }
-
-  .status-container { position: absolute; right: 15px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: center; }
-  .status-dot { width: 12px; height: 12px; border-radius: 50%; background: #ff3b3b; box-shadow: 0 0 10px rgba(255,59,59,0.8); transition: 0.3s; }
-  .status-dot.online { background: #00ff88; box-shadow: 0 0 10px rgba(0,255,136,0.8); }
-  .status-text { font-size: 0.7rem; color: rgba(255,255,255,0.5); margin-top: 4px; text-transform: uppercase; letter-spacing: 1px; }
-
-  .oysha-joined-text { color: #00ff88; font-size: 0.85rem; font-weight: bold; display: none; text-shadow: 0 0 10px #00ff88; text-align: center; }
-
-  /* Chat qismi */
-  .chat-wrapper { display: flex; flex-direction: column; width: 100%; background: rgba(0, 0, 0, 0.4); border-radius: 12px; border: 1px solid var(--card-border); overflow: hidden; flex-shrink: 0; }
-  #chat-messages-menu { height: 90px; }
-  #screen-game .chat-wrapper { margin-top: 2px; }
-  #chat-messages-game { height: 70px; }
-
-  .chat-messages { overflow-y: auto; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; }
-  .chat-messages::-webkit-scrollbar { width: 4px; }
-  .chat-messages::-webkit-scrollbar-thumb { background: var(--accent-color); border-radius: 2px; }
-  
-  .chat-msg { font-size: 0.8rem; padding: 6px 10px; border-radius: 10px; max-width: 85%; word-wrap: break-word; line-height: 1.3; animation: popIn 0.2s ease; }
-  @keyframes popIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
-  .chat-msg.me { background: var(--accent-color); color: #fff; font-weight: 600; align-self: flex-end; border-bottom-right-radius: 2px; }
-  body.theme-diyor .chat-msg.me { color: #000; }
-  .chat-msg.them { background: rgba(255,255,255,0.1); color: #fff; align-self: flex-start; border-bottom-left-radius: 2px; }
-  .chat-msg.sticker-msg { font-size: 1.8rem; background: transparent !important; padding: 0 !important; margin: 2px 0; line-height: 1; }
-
-  .chat-input-area { display: flex; border-top: 1px solid var(--card-border); background: rgba(0,0,0,0.5); min-height: 50px; flex-shrink: 0; align-items: stretch; }
-  .chat-input-area input { flex: 1; min-width: 0; border: none; background: transparent; padding: 10px 12px; color: white; outline: none; font-family: var(--font-main); font-size: 16px; }
-  
-  .emoji-toggle-btn { width: 44px; padding: 0; border-radius: 0; background: transparent; color: var(--accent-color); font-size: 1.4rem; box-shadow: none; border-left: 1px solid var(--card-border); display: flex; align-items: center; justify-content: center; }
-  .emoji-toggle-btn:active { background: rgba(255,255,255,0.1); }
-
-  .send-btn { width: auto; border-radius: 0; padding: 0 16px; font-size: 0.85rem; box-shadow: none; flex-shrink: 0; }
-
-  .sticker-panel { display: none; flex-wrap: wrap; gap: 2px; padding: 8px; background: rgba(0,0,0,0.7); border-top: 1px solid var(--card-border); justify-content: center; max-height: 120px; overflow-y: auto; }
-  .sticker-panel.active { display: flex; }
-  .sticker-btn { background: transparent; border: none; box-shadow: none; font-size: 1.6rem; padding: 4px 6px; width: auto; cursor: pointer; transition: transform 0.1s; }
-  .sticker-btn:active { transform: scale(1.3); }
-
-  /* O'yin qismi */
-  .game-layout { display: flex; flex-direction: column; align-items: center; width: 100%; height: 100%; gap: 8px; }
-  .board { width: 100%; max-width: min(100%, calc(100dvh - 340px)); aspect-ratio: 1 / 1; display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); border: 5px solid #2a1b12; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.6); overflow: hidden; touch-action: manipulation; margin: 0 auto; flex-shrink: 0; }
-  .square { position: relative; display: flex; align-items: center; justify-content: center; }
-  .light { background: #eeddb9; }
-  .dark  { background: #a37a53; }
-  .square.last-move { box-shadow: inset 0 0 0 3px rgba(255, 200, 100, 0.85); }
-  .square.last-move::before { content: ""; position: absolute; inset: 0; background: rgba(255, 200, 100, 0.15); pointer-events: none; }
-
-  .piece { width: 78%; height: 78%; border-radius: 50%; box-shadow: inset 0 -3px 4px rgba(0,0,0,0.4), inset 0 3px 4px rgba(255,255,255,0.4), 0 3px 6px rgba(0,0,0,0.4); cursor: pointer; transition: transform 0.15s; z-index: 2; display: flex; align-items: center; justify-content: center; font-size: 1rem; position: relative; }
-  .piece.white { background: radial-gradient(circle at 30% 30%, #ffffff, #d4d4d4); border: 1px solid #aaa; }
-  .piece.black { background: radial-gradient(circle at 30% 30%, #555, #111); border: 1px solid #000; }
-  .piece.king { box-shadow: 0 0 10px var(--accent-color), inset 0 -3px 4px rgba(0,0,0,0.4), 0 3px 6px rgba(0,0,0,0.4); border: 1px solid var(--accent-color); }
-  .piece.selected { transform: scale(1.12); box-shadow: 0 0 18px var(--accent-color); }
-  .piece.can-capture { outline: 2px solid var(--accent-color); outline-offset: 2px; animation: captureGlow 1.5s infinite; }
-  @keyframes captureGlow { 0%, 100% { outline-color: rgba(255,107,158,0.35); } 50% { outline-color: rgba(255,107,158,1); } }
-  body.theme-diyor .piece.can-capture { animation-name: captureGlowD; }
-  @keyframes captureGlowD { 0%, 100% { outline-color: rgba(0,240,255,0.35); } 50% { outline-color: rgba(0,240,255,1); } }
-
-  .move-dot::after { content: ""; width: 35%; height: 35%; border-radius: 50%; background: var(--accent-color); border: 2px solid #fff; box-shadow: 0 0 10px var(--accent-color); position: absolute; z-index: 1; animation: pulse 1.5s infinite; }
-  .capture-dot::after { content: ""; width: 45%; height: 45%; border-radius: 50%; background: #ff3b3b; border: 2px solid #fff; box-shadow: 0 0 15px #ff3b3b; position: absolute; z-index: 1; animation: pulse 1s infinite; }
-  @keyframes pulse { 0% { transform: scale(0.9); opacity: 0.8; } 50% { transform: scale(1.1); opacity: 1; } 100% { transform: scale(0.9); opacity: 0.8; } }
-
-  .game-header { display: flex; justify-content: space-between; width: 100%; align-items: flex-start; background: var(--card-bg); padding: 8px 15px; border-radius: 12px; border: 1px solid var(--card-border); backdrop-filter: blur(10px); flex-shrink: 0; }
-  .player-box { display: flex; flex-direction: column; align-items: center; width: 45%; }
-  .turn-light { width: 10px; height: 10px; border-radius: 50%; background: #333; margin-bottom: 2px; transition: 0.3s; box-shadow: inset 0 0 5px #000; }
-  .turn-light.active { background: #00ff88; box-shadow: 0 0 10px #00ff88, 0 0 20px #00ff88; }
-  .player-name-text { font-size: 0.85rem; font-weight: 600; color: #fff; text-align: center; }
-  .player-color-text { font-size: 0.7rem; color: #ff3b3b; font-weight: 600; }
-  .player-color-text.white-color { color: #00f0ff; }
-
-  .game-status { text-align: center; color: var(--accent-color); font-weight: 600; font-size: 0.85rem; text-shadow: 0 0 10px var(--accent-glow); margin: 0; flex-shrink: 0; }
-
-  .action-row { display: flex; gap: 8px; width: 100%; justify-content: center; flex-wrap: wrap; flex-shrink: 0; margin-top: 2px; }
-  .btn-exit-small { padding: 6px 16px; font-size: 0.8rem; width: auto; border-radius: 20px; background: transparent; border: 1px solid #ff5e5e; color: #ff5e5e; box-shadow: none; }
-  .btn-exit-small:active { background: rgba(255, 94, 94, 0.1); }
-
-  .notif-banner { position: fixed; top: -120px; left: 50%; transform: translateX(-50%); background: var(--btn-bg); color: white; padding: 10px 20px; border-radius: 50px; font-weight: 600; box-shadow: 0 10px 20px var(--accent-glow); font-size: 0.85rem; z-index: 1000; transition: top 0.4s ease; display: flex; align-items: center; gap: 10px; max-width: 90vw; }
-  .notif-banner.show { top: calc(20px + var(--safe-top)); }
+#notif{position:fixed;top:-120px;left:50%;transform:translateX(-50%);background:var(--btn);color:#fff;padding:10px 20px;border-radius:50px;font-weight:600;font-size:.85rem;z-index:1000;transition:top .4s;max-width:90vw}
+#notif.show{top:20px}
 </style>
 </head>
 <body>
+<div id="notif">🔔</div>
 
-  <div class="particles-bg" id="particles-bg"></div>
-  <div class="notif-banner" id="notif-banner">🔔</div>
-
-  <div id="screen-id" class="screen active">
-    <div class="heart-container"><div class="css-heart"><span>ID</span></div></div>
-    <div class="glass-card">
-      <h2>Tizimga kirish</h2>
-      <div class="input-group">
-        <input type="text" id="role-id" placeholder="ID kiriting" autocomplete="off" autocapitalize="off">
-      </div>
-      <button onclick="submitId()">Kirish</button>
-    </div>
+<!-- MAIN MENU -->
+<div id="s-main" class="screen active">
+  <div class="heart"><span>💖</span></div>
+  <div class="card">
+    <h2>Onlayn Shashka</h2>
+    <p style="font-size:.85rem">O'yinni boshlash uchun xona yarating yoki kod orqali kiring.</p>
+    <button onclick="createHome()" id="btncreate">🏠 Xona Yaratish</button>
+    <div class="divider">yoki</div>
+    <input type="tel" id="gcode" maxlength="4" placeholder="4444" inputmode="numeric" style="font-size:2rem;font-weight:700;letter-spacing:8px">
+    <button onclick="join()" id="btnjoin" class="sec">🔗 Xonaga kirish</button>
+    <p id="gstat" style="color:#ff5e5e;font-size:.9rem;min-height:20px"></p>
   </div>
+</div>
 
-  <div id="screen-welcome-oysha" class="screen">
-    <div class="glass-card" style="padding: 30px 20px;">
-      <div class="heart-container" style="margin: 0 0 10px 0;"><div class="css-heart" style="transform: scale(0.8);"><span>💖</span></div></div>
-      <h1 style="font-size: 1.6rem;">Salom, Oyshaxon!</h1>
-      <p style="font-size: 1rem; color: #fff; margin-top: 5px;">Bu o'yin siz uchun maxsus <br><b style="color: var(--accent-color); font-size: 1.2rem;">Diyorbek</b> tomonidan ishga tushirildi.</p>
-      <p style="font-size: 0.95rem; font-style: italic; color: #aaa; margin-top: 10px;">Maroqli o'yin tilayman! ✨</p>
-      <button onclick="goToMenu()" style="margin-top: 15px;">Davom etish 💕</button>
-    </div>
+<!-- HOST SCREEN -->
+<div id="s-host" class="screen">
+  <div class="card">
+    <h2>Xona Tayyor!</h2>
+    <p style="color:var(--acc)">Raqibingizga shu kodni yuboring:</p>
+    <div id="hcode" style="font-size:3.5rem;font-weight:700;color:var(--acc);letter-spacing:5px;font-family:var(--fh)">----</div>
+    <p id="hstat">Ulanish kutilmoqda... ⏳</p>
+    <button class="sec" onclick="leave()" style="color:#ff5e5e;border-color:#ff5e5e">Bekor qilish</button>
   </div>
+</div>
 
-  <div id="screen-menu" class="screen">
-    <div class="profile-card">
-      <div class="avatar" id="avatar-letter">?</div>
-      <div class="user-name" id="menu-name">Ism</div>
-      <div id="oysha-status-container" class="status-container" style="display: none;">
-        <div class="status-dot" id="oysha-dot"></div>
-        <div class="status-text" id="oysha-status-text">Oflayn</div>
-      </div>
-    </div>
-    <div id="oysha-joined-text" class="oysha-joined-text">🟢 Oyshaxon uyinda!</div>
-
-    <div class="glass-card">
-      <h2 id="menu-title">Xush kelibsiz!</h2>
-      <div class="chat-wrapper">
-        <div class="chat-messages" id="chat-messages-menu"></div>
-        <div class="sticker-panel" id="sticker-panel-menu">
-          <button class="sticker-btn" onclick="sendSticker('❤️', 'menu')">❤️</button>
-          <button class="sticker-btn" onclick="sendSticker('😂', 'menu')">😂</button>
-          <button class="sticker-btn" onclick="sendSticker('🔥', 'menu')">🔥</button>
-          <button class="sticker-btn" onclick="sendSticker('😭', 'menu')">😭</button>
-          <button class="sticker-btn" onclick="sendSticker('😘', 'menu')">😘</button>
-          <button class="sticker-btn" onclick="sendSticker('👄', 'menu')">👄</button>
-          <button class="sticker-btn" onclick="sendSticker('🥵', 'menu')">🥵</button>
-          <button class="sticker-btn" onclick="sendSticker('🐦', 'menu')">🐦</button>
-          <button class="sticker-btn" onclick="sendSticker('😍', 'menu')">😍</button>
-          <button class="sticker-btn" onclick="sendSticker('💋', 'menu')">💋</button>
-          <button class="sticker-btn" onclick="sendSticker('🕊️', 'menu')">🕊️</button>
-          <button class="sticker-btn" onclick="sendSticker('💔', 'menu')">💔</button>
-        </div>
-        <div class="chat-input-area">
-          <input type="text" id="chat-input-menu" placeholder="Xabar yozish..." onkeypress="handleChatEnter(event, 'menu')">
-          <button class="emoji-toggle-btn" onclick="toggleStickers('menu')">😊</button>
-          <button class="send-btn" onclick="sendChatMessage('menu')">Yuborish</button>
-        </div>
-      </div>
-      <button id="btn-play">🎮 <span id="btn-play-text">O'yinni boshlash</span></button>
-      <button class="secondary" onclick="location.reload()" style="color:#ff5e5e; border-color:#ff5e5e;">Chiqish</button>
-    </div>
-  </div>
-
-  <div id="screen-make-home" class="screen">
-    <div class="glass-card">
-      <h2>Make Home</h2>
-      <p>Uy yaratish orqali siz 4 xonali maxsus kod olasiz. Oyshaxon shu kod orqali sizga ulanadi.</p>
-      <button onclick="createHome()" id="btn-create-home">🏠 Uy Yaratish</button>
-      <button class="secondary" onclick="showScreen('screen-menu')">Orqaga</button>
-    </div>
-  </div>
-
-  <div id="screen-host" class="screen">
-    <div class="glass-card">
-      <h2>Xona Tayyor!</h2>
-      <p style="color: var(--accent-color); font-weight: 600;">Oyshaxon shu kod orqali kiradi:</p>
-      <div id="host-code-display" style="font-size: 3.5rem; font-weight: 700; color: var(--accent-color); letter-spacing: 5px; text-shadow: 0 0 20px var(--accent-glow); font-family: var(--font-heading); margin: 10px 0;">----</div>
-      <p id="host-status" style="font-size: 0.9rem;">Ulanish kutilmoqda... ⏳</p>
-      <button onclick="resendRoomCode()" id="btn-resend" class="secondary">📨 Kodni qayta yuborish</button>
-      <button class="secondary" onclick="leaveGame()" style="color:#ff5e5e; border-color:#ff5e5e;">Bekor qilish</button>
-    </div>
-  </div>
-
-  <div id="screen-guest" class="screen">
-    <div class="glass-card">
-      <h2>O'yinga ulanish</h2>
-      <p>Diyorbek bergan 4 xonali kodni kiriting</p>
-      <div class="input-group">
-        <input type="tel" id="guest-code" maxlength="4" placeholder="4444" inputmode="numeric" pattern="[0-9]*" style="font-size: 2rem; font-weight: 700; letter-spacing: 8px;">
-      </div>
-      <button onclick="joinGuest()" id="btn-join">Ulanish 💖</button>
-      <p id="guest-status" style="color: #ff5e5e; font-size: 0.9rem; min-height: 20px;"></p>
-      <button class="secondary" onclick="showScreen('screen-menu')">Orqaga</button>
-    </div>
-  </div>
-
-  <div id="screen-game" class="screen">
-    <div class="game-layout">
+<!-- GAME SCREEN -->
+<div id="s-game" class="screen">
+  <div style="display:flex;flex-direction:column;align-items:center;width:100%;height:100%;gap:6px">
+    
+    <div class="board-container">
       <div class="board" id="board"></div>
-      <div class="game-controls" style="width: 100%; display: flex; flex-direction: column; gap: 6px;">
-        <div class="game-header">
-          <div class="player-box">
-            <div id="light-p1" class="turn-light"></div>
-            <div class="player-name-text">Oyshaxon</div>
-            <div class="player-color-text white-color">(Oq)</div>
-          </div>
-          <div class="player-box">
-            <div id="light-p2" class="turn-light"></div>
-            <div class="player-name-text">Diyorbek</div>
-            <div class="player-color-text">(Qora)</div>
-          </div>
+    </div>
+
+    <div style="width:100%;display:flex;flex-direction:column;gap:6px;max-width:480px">
+      <div class="gh">
+        <div class="pb"><div id="p1" class="tl"></div><div class="pn">Siz</div><div class="pct wc" id="c1">(Oq)</div></div>
+        <div class="pb"><div id="p2" class="tl"></div><div class="pn">Raqib</div><div class="pct" id="c2">(Qora)</div></div>
+      </div>
+      <div class="gs" id="gstatus">Kutilmoqda...</div>
+      
+      <div class="chat">
+        <div class="msgs" id="msgs-game"></div>
+        <div class="inp">
+          <input type="text" id="inp-game" placeholder="Xabar yozing..." onkeypress="if(event.key==='Enter')sendChat()">
+          <button onclick="sendChat()">Yuborish</button>
         </div>
-        <div class="game-status" id="game-status"></div>
-        <div class="chat-wrapper">
-          <div class="chat-messages" id="chat-messages-game"></div>
-          <div class="sticker-panel" id="sticker-panel-game">
-            <button class="sticker-btn" onclick="sendSticker('❤️', 'game')">❤️</button>
-            <button class="sticker-btn" onclick="sendSticker('😂', 'game')">😂</button>
-            <button class="sticker-btn" onclick="sendSticker('🔥', 'game')">🔥</button>
-            <button class="sticker-btn" onclick="sendSticker('😭', 'game')">😭</button>
-            <button class="sticker-btn" onclick="sendSticker('😘', 'game')">😘</button>
-            <button class="sticker-btn" onclick="sendSticker('👄', 'game')">👄</button>
-            <button class="sticker-btn" onclick="sendSticker('🥵', 'game')">🥵</button>
-            <button class="sticker-btn" onclick="sendSticker('🐦', 'game')">🐦</button>
-            <button class="sticker-btn" onclick="sendSticker('😍', 'game')">😍</button>
-            <button class="sticker-btn" onclick="sendSticker('💋', 'game')">💋</button>
-            <button class="sticker-btn" onclick="sendSticker('🕊️', 'game')">🕊️</button>
-            <button class="sticker-btn" onclick="sendSticker('💔', 'game')">💔</button>
-          </div>
-          <div class="chat-input-area">
-            <input type="text" id="chat-input-game" placeholder="Xabar yozish..." onkeypress="handleChatEnter(event, 'game')">
-            <button class="emoji-toggle-btn" onclick="toggleStickers('game')">😊</button>
-            <button class="send-btn" onclick="sendChatMessage('game')">Yuborish</button>
-          </div>
-        </div>
-        <div class="action-row">
-          <button id="btn-rematch" class="btn-exit-small" style="display:none; border-color:#00ff88; color:#00ff88;" onclick="requestRematch()">🔄 Qayta o'ynash</button>
-          <button class="btn-exit-small" onclick="leaveGame()">O'yindan chiqish</button>
-        </div>
+      </div>
+
+      <div class="row">
+        <button id="btnrem" class="sm" style="display:none;border-color:#00ff88;color:#00ff88" onclick="rematch()">🔄 Qayta o'ynash</button>
+        <button class="sm" onclick="leave()">Chiqish</button>
       </div>
     </div>
   </div>
+</div>
 
 <script>
-  const peerConfig = {
-    config: {
-      'iceServers': [
-        { urls: 'stun:stun.l.google.com:19302' },
-        { urls: 'stun:stun1.l.google.com:19302' },
-        { urls: 'turn:relay.metered.ca:80', username: 'openrelayproject', credential: 'openrelayproject' },
-        { urls: 'turn:relay.metered.ca:443', username: 'openrelayproject', credential: 'openrelayproject' },
-        { urls: 'turn:relay.metered.ca:443?transport=tcp', username: 'openrelayproject', credential: 'openrelayproject' }
-      ]
-    }
-  };
+const peerConfig = { config: { iceServers: [{ urls: "stun:stun.l.google.com:19302" }] } };
 
-  let chatPeer = null, chatConn = null, chatConnecting = false;
-  let gamePeer = null, gameConn = null;
+let peer = null, conn = null;
+let myColor = "w"; 
+let board = null, turn = null, sel = null, moves = [], over = false, cont = false, last = null;
+let isRetrying = false;
 
-  let myColor = "w";
-  let enemyName = "Raqib";
-  let currentRole = null;
-  let currentName = "";
+function show(id){ document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active")); document.getElementById(id).classList.add("active"); }
+function notif(t){ const n=document.getElementById("notif"); n.textContent="🔔 "+t; n.classList.add("show"); clearTimeout(notif._t); notif._t=setTimeout(()=>n.classList.remove("show"),4000); }
+function vib(ms){ try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){} }
 
-  let board = null, turn = null, selected = null, validMoves = [], gameOver = false;
-  let mustContinue = false;
-  let lastMove = null;
-  let pendingRoomCode = null;
-
-  function createParticles() {
-    const container = document.getElementById("particles-bg");
-    const items = ['❤️', '✨', '🌸', '💎', '⚡'];
-    setInterval(() => {
-      const el = document.createElement("div");
-      el.className = "particle";
-      el.innerText = items[Math.floor(Math.random() * items.length)];
-      el.style.left = Math.random() * 100 + "vw";
-      el.style.animationDuration = (Math.random() * 4 + 6) + "s";
-      el.style.fontSize = (Math.random() * 15 + 10) + "px";
-      container.appendChild(el);
-      setTimeout(() => { el.remove(); }, 10000);
-    }, 800);
-  }
-  createParticles();
-
-  function showScreen(screenId) {
-    document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
-    const target = document.getElementById(screenId);
-    if (target) target.classList.add("active");
-    requestAnimationFrame(() => {
-      document.querySelectorAll('.chat-messages').forEach(el => { el.scrollTop = el.scrollHeight; });
+// ==================== PEER ====================
+function createHome(){
+  if(isRetrying) return;
+  const code = Math.floor(1000 + Math.random() * 9000).toString();
+  const hostId = "shk" + code;
+  
+  if(peer && !peer.destroyed) try{peer.destroy()}catch(e){}
+  peer = new Peer(hostId, peerConfig);
+  
+  peer.on('open', () => {
+    isRetrying = false;
+    document.getElementById("hcode").textContent = code;
+    document.getElementById("hstat").textContent = "Ulanish kutilmoqda... ⏳";
+    document.getElementById("hstat").style.color = "var(--acc)";
+    show("s-host");
+  });
+  
+  peer.on('connection', c => {
+    conn = c; setupConn(c);
+    c.on('open', () => {
+      document.getElementById("hstat").textContent = "Ulandi!";
+      document.getElementById("hstat").style.color = "#00ff88";
+      myColor = "w"; // Host oq
+      startGame(); show("s-game");
     });
-  }
-
-  function showNotification(text) {
-    try { if ("Notification" in window && Notification.permission === "granted") new Notification("Shashka", { body: text }); } catch (e) {}
-    const banner = document.getElementById("notif-banner");
-    banner.textContent = "🔔 " + text;
-    banner.classList.add("show");
-    clearTimeout(showNotification._t);
-    showNotification._t = setTimeout(() => banner.classList.remove("show"), 4500);
-  }
-
-  function vibrate(ms) { try { if (navigator.vibrate) navigator.vibrate(ms); } catch(e) {} }
-
-  function submitId() {
-    const idValue = document.getElementById("role-id").value.trim();
-    if (idValue === "Oyshaxon") {
-      currentRole = "oysha"; currentName = "Oyshaxon"; myColor = "w";
-      document.body.classList.remove("theme-diyor");
-      initChat(); showScreen("screen-welcome-oysha");
-    } else if (idValue === "diy2020asn2222") {
-      currentRole = "diyor"; currentName = "Diyorbek"; myColor = "b";
-      document.body.classList.add("theme-diyor");
-      initChat(); setupMenu();
-    } else { alert("Xato ID!"); }
-  }
-
-  function goToMenu() { setupMenu(); }
-
-  function setupMenu() {
-    document.getElementById("menu-name").textContent = currentName;
-    document.getElementById("avatar-letter").textContent = currentName.charAt(0).toUpperCase();
-    if (currentRole === 'diyor') {
-      document.getElementById("menu-title").textContent = "Boshqaruv Paneli";
-      document.getElementById("btn-play-text").textContent = "Game";
-      document.getElementById("oysha-status-container").style.display = "flex";
+  });
+  
+  peer.on('error', e => {
+    console.error(e);
+    if(e.type === 'unavailable-id' || e.type === 'server-error'){
+      document.getElementById("hstat").textContent = "Server band. Qayta urinilmoqda...";
+      isRetrying = true;
+      setTimeout(() => { isRetrying = false; createHome(); }, 2000);
     } else {
-      document.getElementById("menu-title").textContent = "Xush kelibsiz, Oyshaxon!";
-      document.getElementById("btn-play-text").textContent = "O'yinni boshlash";
-      document.getElementById("oysha-status-container").style.display = "none";
-    }
-    showScreen("screen-menu");
-  }
-
-  function setOyshaOnline(on) {
-    const dot = document.getElementById("oysha-dot");
-    const txt = document.getElementById("oysha-status-text");
-    if (!dot || !txt) return;
-    dot.classList.toggle("online", on);
-    txt.textContent = on ? "Onlayn" : "Oflayn";
-    txt.style.color = on ? "#00ff88" : "rgba(255,255,255,0.5)";
-  }
-
-  function initChat() {
-    if (chatPeer) { try { chatPeer.destroy(); } catch(e){} chatPeer = null; }
-    chatConn = null; chatConnecting = false;
-    if (currentRole === 'oysha') {
-      chatPeer = new Peer("shk-chat-oysha-final", peerConfig);
-      chatPeer.on('connection', (c) => {
-        if (chatConn && chatConn !== c) { try { chatConn.close(); } catch(e){} }
-        chatConn = c; setupChatListeners(c);
-        c.on('close', () => { if (chatConn === c) chatConn = null; });
-      });
-      chatPeer.on('error', (err) => { if (err.type === 'unavailable-id') setTimeout(initChat, 3000); });
-      chatPeer.on('disconnected', () => { if (chatPeer && !chatPeer.destroyed) { try { chatPeer.reconnect(); } catch(e){} } });
-    } else {
-      chatPeer = new Peer(peerConfig);
-      chatPeer.on('open', () => { connectToChat(); flushPendingRoomCode(); });
-      chatPeer.on('error', (err) => { chatConnecting = false; if (err.type === 'peer-unavailable') setTimeout(connectToChat, 3000); });
-      chatPeer.on('disconnected', () => { if (chatPeer && !chatPeer.destroyed) { try { chatPeer.reconnect(); } catch(e){} } });
-    }
-  }
-
-  function connectToChat() {
-    if (!chatPeer || chatPeer.destroyed || chatConnecting || (chatConn && chatConn.open)) return;
-    if (chatConn) { try { chatConn.close(); } catch(e){} chatConn = null; }
-    chatConnecting = true;
-    let c;
-    try { c = chatPeer.connect("shk-chat-oysha-final", { reliable: true }); } catch (e) { chatConnecting = false; return; }
-    chatConn = c;
-    c.on('open', () => { chatConnecting = false; setOyshaOnline(true); flushPendingRoomCode(); });
-    c.on('close', () => {
-      chatConnecting = false;
-      if (chatConn === c) { chatConn = null; setOyshaOnline(false); if (currentRole === 'diyor') setTimeout(connectToChat, 3000); }
-    });
-    c.on('error', () => { chatConnecting = false; });
-    setupChatListeners(c);
-  }
-
-  function setupChatListeners(c) {
-    c.on('data', (data) => {
-      if (!data || typeof data !== 'object') return;
-      if (data.type === 'chat') {
-        const isSticker = data.text.length <= 5;
-        appendChatMessage(data.text, false, isSticker);
-      } else if (data.type === 'room_created' && currentRole === 'oysha') {
-        handleIncomingRoomCode(data.code);
-      }
-    });
-  }
-
-  function flushPendingRoomCode() {
-    if (pendingRoomCode && chatConn && chatConn.open) {
-      try { chatConn.send({ type: 'room_created', code: pendingRoomCode }); } catch (e) {}
-    }
-  }
-
-  function handleIncomingRoomCode(code) {
-    document.getElementById("guest-code").value = code;
-    const st = document.getElementById("guest-status");
-    st.textContent = "Kod tayyor! Ulanishni bosing."; st.style.color = "#00ff88";
-    showNotification("Diyorbek uy yaratdi! Kod: " + code);
-    vibrate(80);
-  }
-
-  document.getElementById("btn-play").addEventListener("click", () => {
-    if (currentRole === "diyor") showScreen("screen-make-home");
-    else {
-      showScreen("screen-guest");
-      const st = document.getElementById("guest-status");
-      st.textContent = pendingRoomCode ? "Kod tayyor! Ulanishni bosing." : "";
-      st.style.color = "#00ff88";
+      notif("Xato: " + e.type);
     }
   });
+}
 
-  function createHome() {
-    if (gamePeer) { try { gamePeer.destroy(); } catch(e){} gamePeer = null; }
-    gameConn = null;
-    const code = Math.floor(1000 + Math.random() * 9000).toString();
-    const peerId = "oysha-diyor-shashka-final-" + code;
-    document.getElementById("host-code-display").textContent = code;
-    document.getElementById("host-status").textContent = "Ulanish kutilmoqda... ⏳";
-    document.getElementById("host-status").style.color = "var(--accent-color)";
-    document.getElementById("oysha-joined-text").style.display = "none";
-    const btn = document.getElementById("btn-create-home");
-    if (btn) btn.disabled = true;
+async function join(){
+  const code = document.getElementById("gcode").value.trim();
+  const st = document.getElementById("gstat");
+  const btn = document.getElementById("btnjoin");
+  if(!/^\d{4}$/.test(code)){ st.textContent = "4 xonali kodni kiriting!"; st.style.color="#ff5e5e"; return; }
+  
+  st.textContent = "Ulanilmoqda... ⏳"; st.style.color = "var(--acc)"; btn.disabled = true;
+
+  if(peer && !peer.destroyed) try{peer.destroy()}catch(e){}
+  peer = new Peer(peerConfig);
+  
+  peer.on('error', e => { st.textContent = "Xato: " + e.type; st.style.color="#ff5e5e"; btn.disabled = false; });
+  
+  await new Promise(res => peer.on('open', res));
+  
+  try { conn = peer.connect("shk" + code, { reliable: true }); } 
+  catch(e) { st.textContent = "Xato"; btn.disabled = false; return; }
+  
+  setupConn(conn);
+  
+  const timer = setTimeout(() => {
+    if(!conn.open){ st.textContent = "Kod topilmadi yoki host oflayn."; st.style.color="#ff5e5e"; btn.disabled = false; try{conn.close()}catch(e){} }
+  }, 15000);
+  
+  conn.on('open', () => {
+    clearTimeout(timer);
+    st.textContent = ""; 
+    myColor = "b"; // Guest qora
+    startGame(); show("s-game");
+  });
+}
+
+function setupConn(c){
+  c.on('data', d => {
+    if(!d||typeof d!=='object') return;
+    if(d.type === 'chat') { appendMsg(d.text, false); vib(30); }
+    else if(d.type === 'move') applyRemote(d.move, d.nextTurn, d.promoted);
+    else if(d.type === 'rematch') startGame();
+  });
+  c.on('close', () => { notif("Raqib chiqib ketdi!"); if(!over) show("s-main"); conn = null; });
+}
+
+// ==================== GAME LOGIC ====================
+function startGame(){
+  board = Array.from({length:8},()=>Array(8).fill(null));
+  for(let r=0;r<3;r++) for(let c=0;c<8;c++) if((r+c)%2===1) board[r][c]="b";
+  for(let r=5;r<8;r++) for(let c=0;c<8;c++) if((r+c)%2===1) board[r][c]="w";
+  
+  turn = "w"; sel = null; moves = []; over = false; cont = false; last = null;
+  document.getElementById("btnrem").style.display = "none";
+  
+  // UI Update
+  const c1 = document.getElementById("c1"), c2 = document.getElementById("c2");
+  if(myColor === 'w') { c1.textContent = "(Siz)"; c2.textContent = "(Raqib)"; }
+  else { c1.textContent = "(Raqib)"; c2.textContent = "(Siz)"; }
+  
+  document.getElementById("msgs-game").innerHTML = ""; // Chatni tozalash
+  render(); updStatus();
+}
+
+function rematch(){ if(conn && conn.open) try{conn.send({type:'rematch'})}catch(e){}; startGame(); }
+
+function updStatus(winner){
+  const el = document.getElementById("gstatus"), p1 = document.getElementById("p1"), p2 = document.getElementById("p2");
+  
+  if(winner){ 
+    el.textContent = winner===myColor ? "SIZ YUTDINGIZ! 🎉" : "SIZ YUTQAZDINGIZ 😔"; 
+    el.style.color = winner===myColor ? "#00ff88" : "#ff3b3b"; 
+    if(myColor === 'w') { p1.classList.toggle("on", winner==='w'); p2.classList.toggle("on", winner==='b'); }
+    else { p1.classList.toggle("on", winner==='b'); p2.classList.toggle("on", winner==='w'); }
+    return;
+  }
+  
+  if(cont){ 
+    if(myColor === 'w') { p1.classList.toggle("on", turn==='w'); p2.classList.toggle("on", turn==='b'); }
+    else { p1.classList.toggle("on", turn==='b'); p2.classList.toggle("on", turn==='w'); }
+    el.textContent = "Davom eting! Yana urish mumkin 💥"; 
+    el.style.color = "var(--acc)"; return;
+  }
+  
+  if(myColor === 'w') { p1.classList.toggle("on", turn==='w'); p2.classList.toggle("on", turn==='b'); }
+  else { p1.classList.toggle("on", turn==='b'); p2.classList.toggle("on", turn==='w'); }
+  
+  el.textContent = (turn === myColor) ? "Sizning navbatingiz 💕" : "Raqib o'ynayapti... ⏳";
+  el.style.color = (turn === myColor) ? "var(--acc)" : "rgba(255,255,255,0.5)";
+}
+
+function render(){
+  if(!board) return;
+  const b = document.getElementById("board"); b.innerHTML = "";
+  const caps = new Set();
+  
+  // Raqib urishi mumkin bo'lgan toshlarni belgilash
+  if(!over && turn===myColor && !cont){
+    for(let r=0;r<8;r++) for(let c=0;c<8;c++){
+      const p = board[r][c];
+      if(p && p.toLowerCase()===myColor && getCaps(r,c).length>0) caps.add(r+","+c);
+    }
+  }
+  
+  for(let r=0;r<8;r++) for(let c=0;c<8;c++){
+    const sq = document.createElement("div");
+    sq.className = "sq " + ((r+c)%2===0?"light":"dark");
+    sq.dataset.r = r; sq.dataset.c = c;
     
-    let gp;
-    try { gp = new Peer(peerId, peerConfig); } catch (e) {
-      document.getElementById("host-status").textContent = "Xato. Qayta urining.";
-      if (btn) btn.disabled = false; return;
-    }
-    gamePeer = gp;
+    // O'yinchiga qarab taxtani aylantirish (Qora o'yinchi pastdan o'ynashi uchun)
+    if(myColor === 'b') { sq.style.gridRow = 8-r; sq.style.gridColumn = 8-c; }
+    else { sq.style.gridRow = r+1; sq.style.gridColumn = c+1; }
     
-    gp.on('open', () => {
-      showScreen("screen-host");
-      pendingRoomCode = code; flushPendingRoomCode();
-      if (btn) btn.disabled = false;
-    });
-    gp.on('error', (e) => {
-      if (e.type === 'unavailable-id') { try { gp.destroy(); } catch(err) {} gamePeer = null; setTimeout(createHome, 400); }
-      else { document.getElementById("host-status").textContent = "Xatosi: " + e.type; document.getElementById("host-status").style.color = "#ff5e5e"; }
-    });
+    if(last && ((last.fromR===r&&last.fromC===c) || (last.toR===r&&last.toC===c))) sq.classList.add("last");
     
-    gp.on('connection', (c) => {
-      gameConn = c; pendingRoomCode = null;
-      c.on('open', () => {
-        try { c.send({ type: 'init', name: currentName }); } catch(e) {}
-        document.getElementById("host-status").textContent = "Oyshaxon ulandi!";
-        document.getElementById("host-status").style.color = "#00ff88";
-        document.getElementById("oysha-joined-text").style.display = "block";
-      });
-      setupGameListeners(c); startGame(); showScreen("screen-game");
-    });
-  }
-
-  function resendRoomCode() {
-    if (!pendingRoomCode) { showNotification("Kod yuborilgan."); return; }
-    if (chatConn && chatConn.open) {
-      try { chatConn.send({ type: 'room_created', code: pendingRoomCode }); showNotification("Kod qayta yuborildi: " + pendingRoomCode); }
-      catch (e) { showNotification("Xato. Oyshaxon onlayn emas."); }
-    } else { showNotification("Chat ulanmagan."); }
-  }
-
-  function joinGuest() {
-    const codeInput = document.getElementById("guest-code");
-    const code = codeInput.value.trim();
-    const st = document.getElementById("guest-status");
-    const btn = document.getElementById("btn-join");
-    if (!/^\d{4}$/.test(code)) { st.textContent = "4 xonali kodni to'g'ri kiriting!"; st.style.color = "#ff5e5e"; return; }
-    if (gamePeer) { try { gamePeer.destroy(); } catch(e){} gamePeer = null; }
-    gameConn = null;
-    st.textContent = "Ulanilmoqda... ⏳"; st.style.color = "var(--accent-color)";
-    if (btn) btn.disabled = true;
+    const p = board[r][c];
+    if(p){
+      const pc = document.createElement("div");
+      const iw = p.toLowerCase()==="w", ik = p==="W"||p==="B";
+      pc.className = "pc " + (iw?"w":"b") + (ik?" k":"");
+      pc.textContent = iw ? (ik?"👑❤️":"❤️") : (ik?"👑Love":"Love");
+      
+      if(sel && sel.r===r && sel.c===c) pc.classList.add("sel");
+      if(caps.has(r+","+c)) pc.classList.add("cc");
+      
+      sq.appendChild(pc);
+    }
     
-    let gp;
-    try { gp = new Peer(peerConfig); } catch (e) {
-      st.textContent = "Xato. Qayta urining.";
-      if (btn) btn.disabled = false; return;
+    if(sel){
+      const m = moves.find(x => x.r===r && x.c===c);
+      if(m) sq.classList.add(m.capture ? "cap" : "dot");
     }
-    gamePeer = gp;
-    
-    let failed = false;
-    const fail = (msg) => {
-      if (failed) return; failed = true;
-      st.textContent = msg || "Kod xato yoki uy yaratilmadi!";
-      st.style.color = "#ff5e5e"; if (btn) btn.disabled = false;
-    };
-    
-    gp.on('error', (e) => { if (e.type === 'peer-unavailable') fail(); });
-    gp.on('open', () => {
-      let c;
-      try { c = gp.connect("oysha-diyor-shashka-final-" + code, { reliable: true }); } catch (e) { fail(); return; }
-      gameConn = c;
-      const timer = setTimeout(() => { if (!c.open) fail("Vaqt tugadi. Qayta urining."); }, 12000);
-      c.on('open', () => {
-        clearTimeout(timer); failed = true;
-        try { c.send({ type: 'init', name: currentName }); } catch(e) {}
-        setupGameListeners(c); startGame(); showScreen("screen-game");
-        if (btn) btn.disabled = false;
-      });
-    });
+    b.appendChild(sq);
   }
+}
 
-  function setupGameListeners(c) {
-    c.on('data', (data) => {
-      if (!data || typeof data !== 'object') return;
-      if (data.type === 'init') { enemyName = data.name || "Raqib"; }
-      else if (data.type === 'move') { applyRemoteMove(data.move, data.nextTurn, data.promoted); }
-      else if (data.type === 'rematch') { startGame(); }
-    });
-    c.on('close', () => {
-      if (gameConn !== c) return;
-      if (gameOver) { leaveGame(); return; }
-      alert("Raqib o'yindan chiqdi!"); leaveGame();
-    });
-  }
-
-  function leaveGame() {
-    const c = gameConn, p = gamePeer;
-    gameConn = null; gamePeer = null; pendingRoomCode = null;
-    try { c && c.close(); } catch(e){}
-    try { p && p.destroy(); } catch(e){}
-    
-    document.getElementById("oysha-joined-text").style.display = "none";
-    document.getElementById("host-status").textContent = "Ulanish kutilmoqda... ⏳";
-    document.getElementById("host-status").style.color = "var(--accent-color)";
-    gameOver = false; mustContinue = false; showScreen("screen-menu");
-  }
-
-  function startGame() {
-    board = Array.from({ length: 8 }, () => Array(8).fill(null));
-    for (let r = 0; r < 3; r++) { for (let c = 0; c < 8; c++) if ((r + c) % 2 === 1) board[r][c] = "b"; }
-    for (let r = 5; r < 8; r++) { for (let c = 0; c < 8; c++) if ((r + c) % 2 === 1) board[r][c] = "w"; }
-    turn = "w"; selected = null; validMoves = []; gameOver = false; mustContinue = false; lastMove = null;
-    document.getElementById("btn-rematch").style.display = "none";
-    render(); updateStatus();
-  }
-
-  function requestRematch() {
-    if (gameConn && gameConn.open) { try { gameConn.send({ type: 'rematch' }); } catch(e) {} }
-    startGame();
-  }
-
-  function updateStatus(winner) {
-    const statusEl = document.getElementById("game-status");
-    const p1Light = document.getElementById("light-p1");
-    const p2Light = document.getElementById("light-p2");
-    if (winner) {
-      statusEl.textContent = winner === myColor ? "SIZ YUTDINGIZ! 🎉" : "SIZ YUTQAZDINGIZ 😔";
-      statusEl.style.color = winner === myColor ? "#00ff88" : "#ff3b3b";
-      p1Light.classList.remove("active"); p2Light.classList.remove("active");
-      if (winner === 'w') p1Light.classList.add("active");
-      if (winner === 'b') p2Light.classList.add("active");
-      return;
-    }
-    if (mustContinue) {
-      if (turn === 'w') { p1Light.classList.add("active"); p2Light.classList.remove("active"); }
-      else { p1Light.classList.remove("active"); p2Light.classList.add("active"); }
-      statusEl.textContent = "Davom eting! Yana urish mumkin 💥"; statusEl.style.color = "var(--accent-color)";
-      return;
-    }
-    if (turn === 'w') {
-      p1Light.classList.add("active"); p2Light.classList.remove("active");
-      statusEl.textContent = myColor === 'w' ? "Sizning navbatingiz 💕" : "Oyshaxon o'ynayapti... ⏳";
-    } else {
-      p1Light.classList.remove("active"); p2Light.classList.add("active");
-      statusEl.textContent = myColor === 'b' ? "Sizning navbatingiz 💕" : "Diyorbek o'ynayapti... ⏳";
-    }
-  }
-
-  function render() {
-    if (!board) return;
-    const boardEl = document.getElementById("board");
-    boardEl.innerHTML = "";
-    const showCaptureHint = !gameOver && turn === myColor && !mustContinue;
-    const capturePieces = new Set();
-    if (showCaptureHint) {
-      let anyCapture = false;
-      outer: for (let r = 0; r < 8; r++) {
-        for (let c = 0; c < 8; c++) {
-          const p = board[r][c];
-          if (p && p.toLowerCase() === myColor) { if (getCaptures(r, c).length > 0) { anyCapture = true; break outer; } }
-        }
-      }
-      if (anyCapture) {
-        for (let r = 0; r < 8; r++) {
-          for (let c = 0; c < 8; c++) {
-            const p = board[r][c];
-            if (p && p.toLowerCase() === myColor && getCaptures(r, c).length > 0) capturePieces.add(r + "," + c);
-          }
-        }
-      }
-    }
-    for (let r = 0; r < 8; r++) {
-      for (let c = 0; c < 8; c++) {
-        const sq = document.createElement("div");
-        sq.className = "square " + ((r + c) % 2 === 0 ? "light" : "dark");
-        sq.dataset.r = r; sq.dataset.c = c;
-        if (myColor === 'b') { sq.style.gridRow = 8 - r; sq.style.gridColumn = 8 - c; }
-        else { sq.style.gridRow = r + 1; sq.style.gridColumn = c + 1; }
-        if (lastMove && ((lastMove.fromR === r && lastMove.fromC === c) || (lastMove.toR === r && lastMove.toC === c))) sq.classList.add("last-move");
-        const p = board[r][c];
-        if (p) {
-          const piece = document.createElement("div");
-          const isWhite = p.toLowerCase() === "w";
-          const isKing = p === "W" || p === "B";
-          piece.className = "piece " + (isWhite ? "white" : "black");
-          if (isKing) { piece.classList.add("king"); piece.textContent = "👑"; }
-          if (selected && selected.r === r && selected.c === c) piece.classList.add("selected");
-          if (capturePieces.has(r + "," + c)) piece.classList.add("can-capture");
-          sq.appendChild(piece);
-        }
-        if (selected) {
-          const move = validMoves.find(m => m.r === r && m.c === c);
-          if (move) sq.classList.add(move.capture ? "capture-dot" : "move-dot");
-        }
-        boardEl.appendChild(sq);
-      }
-    }
-  }
-
-  function toggleStickers(type) {
-    const panel = document.getElementById(`sticker-panel-${type}`);
-    const isActive = panel.classList.contains('active');
-    document.querySelectorAll('.sticker-panel').forEach(p => p.classList.remove('active'));
-    if (!isActive) {
-      panel.classList.add('active');
-      const chatBox = document.getElementById(`chat-messages-${type}`);
-      chatBox.scrollTop = chatBox.scrollHeight;
-    }
-  }
-
-  function sendSticker(emoji, type) {
-    if (chatConn && chatConn.open) {
-      try { chatConn.send({ type: 'chat', text: emoji }); appendChatMessage(emoji, true, true); vibrate(20); }
-      catch (e) { showNotification("Stiker yuborishda xato!"); }
-    } else { showNotification("Ulanish kutilmoqda..."); }
-  }
-
-  function handleChatEnter(e, type) { if (e.key === 'Enter') sendChatMessage(type); }
-
-  function sendChatMessage(type) {
-    const inputId = type === 'menu' ? 'chat-input-menu' : 'chat-input-game';
-    const input = document.getElementById(inputId);
-    const text = input.value.trim();
-    if (!text) return;
-    const isSticker = text.length <= 5;
-    if (chatConn && chatConn.open) {
-      try {
-        chatConn.send({ type: 'chat', text: text });
-        appendChatMessage(text, true, isSticker);
-        input.value = ""; document.getElementById(`sticker-panel-${type}`).classList.remove('active');
-      } catch (e) {
-        const old = input.placeholder; input.placeholder = "Yuborishda xato...";
-        setTimeout(() => { input.placeholder = old; }, 2000);
-      }
-    } else {
-      const old = input.placeholder; input.placeholder = "Ulanish kutilmoqda... ⏳";
-      setTimeout(() => { input.placeholder = old; }, 2000);
-    }
-  }
-
-  function appendChatMessage(text, isMe, isSticker = false) {
-    const ids = ["chat-messages-menu", "chat-messages-game"];
-    ids.forEach(id => {
-      const container = document.getElementById(id);
-      if (!container) return;
-      const msgDiv = document.createElement("div");
-      msgDiv.className = "chat-msg " + (isMe ? "me" : "them") + (isSticker ? " sticker-msg" : "");
-      msgDiv.textContent = text;
-      container.appendChild(msgDiv);
-      container.scrollTop = container.scrollHeight;
-    });
-  }
-
-  function getCaptures(r, c) {
-    const moves = []; const p = board[r][c]; if (!p) return moves;
-    const piecePlayer = p.toLowerCase(); const isKing = p === "W" || p === "B";
-    const allDirs = [[-1, -1], [-1, 1], [1, -1], [1, 1]];
-    for (const [dr, dc] of allDirs) {
-      if (isKing) {
-        let step = 1;
-        while (true) {
-          const midR = r + dr * step, midC = c + dc * step;
-          if (midR < 0 || midR >= 8 || midC < 0 || midC >= 8) break;
-          if (board[midR][midC] !== null) {
-            if (board[midR][midC].toLowerCase() !== piecePlayer) {
-              let jumpStep = step + 1;
-              while (true) {
-                const endR = r + dr * jumpStep, endC = c + dc * jumpStep;
-                if (endR < 0 || endR >= 8 || endC < 0 || endC >= 8) break;
-                if (board[endR][endC] !== null) break;
-                moves.push({ r: endR, c: endC, capture: true, midR, midC }); jumpStep++;
-              }
+function getCaps(r,c){
+  const out=[], p=board[r][c]; if(!p) return out;
+  const pl=p.toLowerCase(), ik=p==="W"||p==="B";
+  for(const[dr,dc] of [[-1,-1],[-1,1],[1,-1],[1,1]]){
+    if(ik){
+      let s=1;
+      while(true){
+        const mr=r+dr*s, mc=c+dc*s;
+        if(mr<0||mr>7||mc<0||mc>7) break;
+        if(board[mr][mc]!==null){
+          if(board[mr][mc].toLowerCase()!==pl){
+            let j=s+1;
+            while(true){
+              const er=r+dr*j, ec=c+dc*j;
+              if(er<0||er>7||ec<0||ec>7) break;
+              if(board[er][ec]!==null) break;
+              out.push({r:er,c:ec,capture:true,midR:mr,midC:mc}); j++;
             }
-            break;
           }
-          step++;
+          break;
         }
+        s++;
+      }
+    } else {
+      const mr=r+dr, mc=c+dc, er=r+2*dr, ec=c+2*dc;
+      if(er>=0&&er<8&&ec>=0&&ec<8){
+        const mp=board[mr][mc];
+        if(mp && mp.toLowerCase()!==pl && board[er][ec]===null) out.push({r:er,c:ec,capture:true,midR:mr,midC:mc});
+      }
+    }
+  }
+  return out;
+}
+
+function anyCap(pl){
+  for(let r=0;r<8;r++) for(let c=0;c<8;c++){
+    const p=board[r][c];
+    if(p && p.toLowerCase()===pl && getCaps(r,c).length>0) return true;
+  }
+  return false;
+}
+
+function getMoves(r,c){
+  const p=board[r][c]; if(!p || p.toLowerCase()!==turn) return [];
+  if(anyCap(turn)) return getCaps(r,c);
+  
+  const out=[], ik=p==="W"||p==="B", fw=p==="w"?[[-1,-1],[-1,1]]:[[1,-1],[1,1]], dirs=ik?[[-1,-1],[-1,1],[1,-1],[1,1]]:fw;
+  for(const[dr,dc] of dirs){
+    if(ik){
+      let s=1;
+      while(true){
+        const nr=r+dr*s, nc=c+dc*s;
+        if(nr<0||nr>7||nc<0||nc>7) break;
+        if(board[nr][nc]!==null) break;
+        out.push({r:nr,c:nc,capture:false}); s++;
+      }
+    } else {
+      const nr=r+dr, nc=c+dc;
+      if(nr>=0&&nr<8&&nc>=0&&nc<8&&board[nr][nc]===null) out.push({r:nr,c:nc,capture:false});
+    }
+  }
+  return out;
+}
+
+// Bosilganda ishlaydigan qism
+document.getElementById("board").addEventListener("click", e => {
+  if(over || turn!==myColor || !board) return;
+  const sq = e.target.closest(".sq"); if(!sq) return;
+  const r = +sq.dataset.r, c = +sq.dataset.c;
+  
+  if(cont){ const m=moves.find(x=>x.r===r&&x.c===c); if(!m) return; }
+  
+  if(sel){
+    const m = moves.find(x=>x.r===r&&x.c===c);
+    if(m){
+      const p = board[sel.r][sel.c], fR=sel.r, fC=sel.c;
+      board[fR][fC] = null;
+      
+      let pr = false, np = p;
+      if(p==="w" && r===0){ np="W"; pr=true; }
+      if(p==="b" && r===7){ np="B"; pr=true; }
+      board[r][c] = np;
+      
+      if(m.capture) board[m.midR][m.midC] = null;
+      last = {fromR:fR, fromC:fC, toR:r, toC:c};
+      
+      const nm = getMoves(r,c), again = nm.some(x=>x.capture);
+      vib(20);
+      
+      if(m.capture && again){
+        sel = {r,c}; moves = nm.filter(x=>x.capture); cont=true;
+        sendMove({fromR:fR,fromC:fC,toR:r,toC:c,midR:m.midR,midC:m.midC,capture:m.capture}, turn, pr);
+        render(); updStatus();
       } else {
-        const midR = r + dr, midC = c + dc, endR = r + 2 * dr, endC = c + 2 * dc;
-        if (endR >= 0 && endR < 8 && endC >= 0 && endC < 8) {
-          const midPiece = board[midR][midC];
-          if (midPiece && midPiece.toLowerCase() !== piecePlayer && board[endR][endC] === null) moves.push({ r: endR, c: endC, capture: true, midR, midC });
-        }
+        sel = null; moves = []; cont = false;
+        turn = turn==="w" ? "b" : "w";
+        sendMove({fromR:fR,fromC:fC,toR:r,toC:c,midR:m.midR,midC:m.midC,capture:m.capture}, turn, pr);
+        if(checkOver()) return;
+        render(); updStatus();
       }
+      return;
     }
-    return moves;
   }
+  
+  if(board[r][c] && board[r][c].toLowerCase()===myColor){
+    const mv = getMoves(r,c);
+    if(mv.length > 0){ sel={r,c}; moves=mv; vib(10); }
+    else { sel=null; moves=[]; }
+    render();
+  } else { sel=null; moves=[]; render(); }
+});
 
-  function hasAnyCapture(player) {
-    for (let r = 0; r < 8; r++) {
-      for (let c = 0; c < 8; c++) {
-        const p = board[r][c];
-        if (p && p.toLowerCase() === player) { if (getCaptures(r, c).length > 0) return true; }
-      }
-    }
-    return false;
+function applyRemote(mv, nt, pr){
+  if(!mv || !board) return;
+  const p = board[mv.fromR][mv.fromC]; if(!p) return;
+  sel = null; moves = []; cont = false;
+  
+  board[mv.fromR][mv.fromC] = null;
+  board[mv.toR][mv.toC] = pr ? p.toUpperCase() : p;
+  
+  if(mv.capture) board[mv.midR][mv.midC] = null;
+  last = {fromR:mv.fromR, fromC:mv.fromC, toR:mv.toR, toC:mv.toC};
+  
+  turn = nt;
+  if(checkOver()) return;
+  render(); updStatus();
+}
+
+function sendMove(mv, nt, pr){
+  if(conn && conn.open) try{ conn.send({type:'move', move:mv, nextTurn:nt, promoted:pr}) }catch(e){}
+}
+
+function checkOver(){
+  let w=0, b=0;
+  for(let r=0;r<8;r++) for(let c=0;c<8;c++){
+    const p = board[r][c];
+    if(p && p.toLowerCase()==='w') w++;
+    if(p && p.toLowerCase()==='b') b++;
   }
-
-  function getMoves(r, c) {
-    const p = board[r][c]; if (!p || p.toLowerCase() !== turn) return [];
-    const captures = getCaptures(r, c); if (hasAnyCapture(turn)) return captures;
-    const moves = []; const isKing = p === "W" || p === "B";
-    const allDirs = [[-1, -1], [-1, 1], [1, -1], [1, 1]];
-    const forwardDirs = p === "w" ? [[-1, -1], [-1, 1]] : [[1, -1], [1, 1]];
-    const dirs = isKing ? allDirs : forwardDirs;
-    for (const [dr, dc] of dirs) {
-      if (isKing) {
-        let step = 1;
-        while (true) {
-          const nr = r + dr * step, nc = c + dc * step;
-          if (nr < 0 || nr >= 8 || nc < 0 || nc >= 8) break;
-          if (board[nr][nc] !== null) break;
-          moves.push({ r: nr, c: nc, capture: false }); step++;
-        }
-      } else {
-        const nr = r + dr, nc = c + dc;
-        if (nr >= 0 && nr < 8 && nc >= 0 && nc < 8 && board[nr][nc] === null) moves.push({ r: nr, c: nc, capture: false });
-      }
+  let win = null;
+  if(w===0) win='b'; else if(b===0) win='w';
+  
+  if(!win){
+    let has = false;
+    outer: for(let r=0;r<8;r++) for(let c=0;c<8;c++){
+      if(board[r][c] && board[r][c].toLowerCase()===turn && getMoves(r,c).length>0){ has=true; break outer; }
     }
-    return moves;
+    if(!has) win = turn==='w' ? 'b' : 'w';
   }
-
-  function applyRemoteMove(move, nextTurn, promoted) {
-    if (!move || !board) return;
-    const piece = board[move.fromR][move.fromC]; if (!piece) return;
-    selected = null; validMoves = []; mustContinue = false;
-    board[move.fromR][move.fromC] = null;
-    board[move.toR][move.toC] = promoted ? piece.toUpperCase() : piece;
-    if (move.capture) board[move.midR][move.midC] = null;
-    lastMove = { fromR: move.fromR, fromC: move.fromC, toR: move.toR, toC: move.toC };
-    turn = nextTurn;
-    if (checkGameOver()) return;
-    render(); updateStatus();
+  
+  if(win){
+    over = true; turn = win; cont = false; sel = null; moves = [];
+    document.getElementById("btnrem").style.display = "inline-block";
+    render(); updStatus(win); vib(120); return true;
   }
+  return false;
+}
 
-  document.getElementById("board").addEventListener("click", (e) => {
-    if (gameOver || turn !== myColor || !board) return;
-    const sq = e.target.closest(".square"); if (!sq) return;
-    document.querySelectorAll('.sticker-panel').forEach(p => p.classList.remove('active'));
-    const r = Number(sq.dataset.r), c = Number(sq.dataset.c);
-    if (mustContinue) {
-      const move = validMoves.find(m => m.r === r && m.c === c);
-      if (!move) return;
-    }
-    if (selected) {
-      const move = validMoves.find(m => m.r === r && m.c === c);
-      if (move) {
-        const p = board[selected.r][selected.c];
-        const fromR = selected.r, fromC = selected.c;
-        board[fromR][fromC] = null;
-        let promoted = false; let newPiece = p;
-        if (p === "w" && r === 0) { newPiece = "W"; promoted = true; }
-        if (p === "b" && r === 7) { newPiece = "B"; promoted = true; }
-        board[r][c] = newPiece;
-        if (move.capture) board[move.midR][move.midC] = null;
-        lastMove = { fromR, fromC, toR: r, toC: c };
-        const nextMoves = getMoves(r, c);
-        const canJumpAgain = nextMoves.some(m => m.capture);
-        vibrate(20);
-        if (move.capture && canJumpAgain) {
-          selected = { r, c }; validMoves = nextMoves.filter(m => m.capture); mustContinue = true;
-          sendMoveToPeer({ fromR, fromC, toR: r, toC: c, midR: move.midR, midC: move.midC, capture: move.capture }, turn, promoted);
-          render(); updateStatus();
-        } else {
-          selected = null; validMoves = []; mustContinue = false;
-          turn = turn === "w" ? "b" : "w"; const nextTurn = turn;
-          sendMoveToPeer({ fromR, fromC, toR: r, toC: c, midR: move.midR, midC: move.midC, capture: move.capture }, nextTurn, promoted);
-          if (checkGameOver()) return;
-          render(); updateStatus();
-        }
-        return;
-      }
-    }
-    if (board[r][c] && board[r][c].toLowerCase() === myColor) {
-      const moves = getMoves(r, c);
-      if (moves.length > 0) { selected = { r, c }; validMoves = moves; vibrate(10); }
-      else { selected = null; validMoves = []; }
-      render();
-    } else { selected = null; validMoves = []; render(); }
-  });
+// ==================== CHAT ====================
+function sendChat(){
+  const i = document.getElementById("inp-game"), v = i.value.trim();
+  if(!v) return;
+  if(conn && conn.open){
+    try{ conn.send({type:'chat', text:v}); appendMsg(v, true); i.value=""; }catch(e){}
+  } else notif("Ulanish yo'q");
+}
 
-  function sendMoveToPeer(move, nextTurn, promoted) {
-    if (gameConn && gameConn.open) { try { gameConn.send({ type: 'move', move, nextTurn, promoted }); } catch (e) {} }
-  }
+function appendMsg(t, me){
+  const c = document.getElementById("msgs-game");
+  if(!c) return;
+  const d = document.createElement("div");
+  d.className = "msg " + (me ? "me" : "them");
+  d.textContent = t;
+  c.appendChild(d);
+  c.scrollTop = c.scrollHeight;
+}
 
-  function checkGameOver() {
-    let wPieces = 0, bPieces = 0;
-    for (let r = 0; r < 8; r++) {
-      for (let c = 0; c < 8; c++) {
-        if (board[r][c] && board[r][c].toLowerCase() === 'w') wPieces++;
-        if (board[r][c] && board[r][c].toLowerCase() === 'b') bPieces++;
-      }
-    }
-    let winner = null;
-    if (wPieces === 0) winner = 'b'; else if (bPieces === 0) winner = 'w';
-    if (!winner) {
-      let hasMoves = false;
-      outer: for (let r = 0; r < 8; r++) {
-        for (let c = 0; c < 8; c++) {
-          if (board[r][c] && board[r][c].toLowerCase() === turn && getMoves(r, c).length > 0) { hasMoves = true; break outer; }
-        }
-      }
-      if (!hasMoves) winner = turn === 'w' ? 'b' : 'w';
-    }
-    if (winner) {
-      gameOver = true; turn = winner; mustContinue = false; selected = null; validMoves = [];
-      document.getElementById("btn-rematch").style.display = "inline-block";
-      render(); updateStatus(winner); vibrate(120); return true;
-    }
-    return false;
-  }
+function leave(){
+  try{conn && conn.close()}catch(e){}
+  try{peer && peer.destroy()}catch(e){}
+  conn=null; peer=null; over=false; show("s-main");
+  document.getElementById("gstat").textContent = "";
+  document.getElementById("btnjoin").disabled = false;
+}
 
-  document.querySelectorAll('input[type="text"], input[type="tel"]').forEach(inp => {
-    inp.addEventListener('focus', () => {
-      document.querySelectorAll('.sticker-panel').forEach(p => p.classList.remove('active'));
-      setTimeout(() => { inp.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 300);
-    });
-  });
-
-  window.addEventListener('load', () => {
-    try { if ("Notification" in window && Notification.permission === "default") Notification.requestPermission(); } catch (e) {}
-  });
+window.addEventListener('beforeunload', () => {
+  try{conn && conn.close()}catch(e){}
+  try{peer && peer.destroy()}catch(e){}
+});
 </script>
 </body>
 </html>
